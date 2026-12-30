@@ -22,7 +22,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 (function () {
   var path = location.pathname;
   if (path !== "/app" && path.indexOf("/app/") !== 0) return;
-  fetch("/app/index.html").then(function (res) { return res.text(); }).then(function (html) {
+  fetch("/app/index.html", { cache: "no-cache" }).then(function (res) { return res.text(); }).then(function (html) {
     document.open();
     document.write(html);
     document.close();
