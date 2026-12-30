@@ -1,0 +1,19 @@
+{
+  "name": "Kidoweek",
+  "short_name": "Kidoweek",
+  "description": "Kidoweek junta lo del cole, el comedor y las extraescolares de cada hijo.",
+  "lang": "es",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "theme_color": "#2E5D6E",
+  "background_color": "#F6F4F1",
+  "icons": [
+    {
+      "src": "/app/apple-touch-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
