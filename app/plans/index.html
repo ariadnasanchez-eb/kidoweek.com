@@ -23,6 +23,22 @@
     <meta name="twitter:title" content="Kidoweek · Planes cerca" />
     <meta name="twitter:description" content="Planes para niños cerca del cole, sacados de la agenda cultural de la Generalitat. Se ven sin cuenta." />
     <meta name="twitter:image" content="https://kidoweek.com/assets/og-es.jpg" />
+    <!-- Si falta un JS de la app (página guardada de una versión anterior), pide la nueva y recarga, una sola vez por fichero. Ver docs/despliegue.md. -->
+    <script>
+      addEventListener('error', function (e) {
+        var src = e.target && e.target.tagName === 'SCRIPT' && e.target.src;
+        if (!src || src.indexOf('/_expo/static/') < 0 || navigator.onLine === false) return;
+        try {
+          if (sessionStorage.getItem('kw-recarga:' + src)) return;
+          sessionStorage.setItem('kw-recarga:' + src, '1');
+        } catch (_) { return; }
+        if (window.kwRecarga) return;
+        window.kwRecarga = true;
+        var reload = function () { location.reload(); };
+        // /app/index.html es la que usa 404.html en las rutas sin carpeta propia. El JS, porque el navegador también guarda los 404.
+        Promise.all([location.href, '/app/index.html', src].map(function (u) { return fetch(u, { cache: 'reload' }); })).then(reload, reload);
+      }, true);
+    </script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -49,6 +65,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-8c582ac07b5699f3b70f9b95e49533be.js" defer></script><script src="/app/_expo/static/js/web/entry-1c888e2ee5720706f3e49752e06ddffe.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/app/_expo/static/js/web/__common-af562793ee52b99ecd70234ace547f99.js" defer></script><script src="/app/_expo/static/js/web/entry-b6a083f0c25622a89ef50e05fccad7de.js" defer></script>
 </body>
 </html>
