@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · Kidoweek</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url("/assets/fonts/poppins-600.woff2") format("woff2")}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2E5D6E;color:#fff;font-family:"Poppins","Avenir Next","Segoe UI",sans-serif;padding:24px;text-align:center}
+h1{font-size:2rem;margin:0 0 12px}p{margin:0 0 28px;color:rgba(255,255,255,.85)}a{display:inline-block;background:#EDB63E;color:#2C2130;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Esta página no existe.</h1>
+  <p>Puede que se haya movido o que el enlace esté incompleto.</p>
+  <a href="/">Volver a Kidoweek</a>
+</main>
+<script>
+(function () {
+  var path = location.pathname;
+  if (path !== "/app" && path.indexOf("/app/") !== 0) return;
+  fetch("/app/index.html").then(function (res) { return res.text(); }).then(function (html) {
+    document.open();
+    document.write(html);
+    document.close();
+  });
+})();
+</script>
+</body>
+</html>
