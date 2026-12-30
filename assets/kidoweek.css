@@ -99,7 +99,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 22ch; }
 
 .privacy { background: var(--ciruela); color: #fff; }
 .privacy .kick { color: var(--mostaza); }
-.badges { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.badges { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .badges li { background: #3A2E3F; border-radius: 16px; padding: 22px; box-shadow: 6px 6px 0 var(--mostaza); }
 .badges p { color: rgba(255, 255, 255, 0.86); font-size: 0.95rem; }
 @media (max-width: 1000px) { .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
